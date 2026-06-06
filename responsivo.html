@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout Responsivo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* NAV / HEADER */
+    .header-site {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background-color: #1a1a1a;
+      color: white;
+      position: relative;
+    }
+
+    .btn-menu {
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .menu-nav {
+      display: none; 
+    }
+    
+    #btn-fechar {
+      display: none;
+    }
+    
+    #btn-abrir {
+      display: block;
+    }
+
+    .menu-nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* HOVER DESKTOP */
+    @media (min-width: 769px) {
+      .header-site:hover .menu-nav {
+        display: flex;
+        gap: 20px;
+      }
+      .header-site:hover #btn-abrir {
+        display: none;
+      }
+    }
+
+    /* CLIQUE MOBILE */
+    .menu-nav.ativo {
+      display: flex !important;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background-color: #2a2a2a;
+      padding: 20px;
+      gap: 15px;
+    }
+    
+    .menu-nav.ativo #btn-fechar {
+      display: block;
+      align-self: flex-end;
+    }
+
+    /* GRID DE OBJETOS TEMA */
+    .conteudo-principal {
+      padding: 40px 20px;
+    }
+
+    .colecao-temas {
+      display: grid;
+      grid-template-columns: 1fr; 
+      gap: 20px;
+    }
+
+    .objeto-tema {
+      background-color: #f4f4f4;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      word-wrap: break-word;
+    }
+
+    @media (min-width: 768px) {
+      .colecao-temas {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+      }
+      .menu-nav.ativo #btn-fechar {
+        display: none;
+      }
+    }
+
+    /* IMPRESSÃO */
+    @media print {
+      .header-site, .btn-menu, .menu-nav {
+        display: none !important;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+      .objeto-tema {
+        page-break-inside: avoid;
+        border: 1px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-site">
+    <div class="logo">Logo</div>
+    
+    <button id="btn-abrir" class="btn-menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+
+    <nav id="menu-principal" class="menu-nav">
+      <button id="btn-fechar" class="btn-menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <a href="#">Início</a>
+      <a href="#">Temas</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </nav>
+  </header>
+
+  <main class="conteudo-principal">
+    <section class="colecao-temas">
+      <div class="objeto-tema"><h3>Tema 1</h3><p>Conteúdo aqui.</p></div>
+      <div class="objeto-tema"><h3>Tema 2</h3><p>Conteúdo aqui.</p></div>
+      <div class="objeto-tema"><h3>Tema 3</h3><p>Conteúdo aqui.</p></div>
+      <div class="objeto-tema"><h3>Tema 4</h3><p>Conteúdo aqui.</p></div>
+    </section>
+  </main>
+
+  <script>
+    const btnAbrir = document.getElementById('btn-abrir');
+    const btnFechar = document.getElementById('btn-fechar');
+    const menuPrincipal = document.getElementById('menu-principal');
+
+    btnAbrir.addEventListener('click', () => {
+      menuPrincipal.classList.add('ativo');
+      btnAbrir.style.display = 'none';
+    });
+
+    btnFechar.addEventListener('click', () => {
+      menuPrincipal.classList.remove('ativo');
+      btnAbrir.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
